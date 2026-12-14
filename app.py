@@ -104,7 +104,7 @@ if len(selected_titles) >= 2:
             continue
         if content_filter != "Both" and row['type'] != content_filter:
             continue
-        if veto_genre.strip() and veto_genre.lower() in row['listed_in'].lower():
+        if any(v.lower() in row['vibe_text'].lower() for v in veto_genres):
             continue
 
         match_score = max(50, min(99, int((1 - dist) * 100 + 25)))
