@@ -53,14 +53,21 @@ def build_knn_model(data):
 
 tfidf_matrix, knn = build_knn_model(df)
 
-# Sidebar: Group Rules & Veto Filters
+# Extract unique genres cleanly from the dataset
+all_genres = sorted(list(set(
+    genre.strip() for sublist in df['listed_in'].str.split(',') for genre in sublist if genre.strip()
+)))
+
 with st.sidebar:
     st.header("🎛️ Jam Rules & Vetoes")
     content_filter = st.radio("What are we watching?", ["Both", "Movie", "TV Show"])
-    veto_genre = st.text_input("Veto a vibe/keyword (e.g., Horror, Documentary):", "")
+    veto_genres = st.multiselect(
+        "🚫 Veto Genres (Ban from queue):",
+        options=all_genres,
+        placeholder="Select genres to block..."
+    )
     num_recs = st.slider("Number of recommendations:", 3, 10, 6)
-    st.markdown("---")
-    st.caption("Built with Python, Scikit-Learn (KNN) & Streamlit")
+
 
 # Main Header
 st.markdown("<h1 style='color:#E50914;'>🍿 Movie Jam</h1>", unsafe_allow_html=True)
