@@ -4,7 +4,7 @@ import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.neighbors import NearestNeighbors
 
-st.set_page_config(page_title="Movie Jam", page_icon="🍿", layout="wide")
+st.set_page_config(page_title="Movie Jam1", page_icon="🍿", layout="wide")
 
 # Custom CSS for Netflix-red & dark card styling
 st.markdown("""
@@ -59,7 +59,7 @@ all_genres = sorted(list(set(
 )))
 
 with st.sidebar:
-    st.header("🎛️ Jam Rules & Vetoes")
+    st.header("🎛️ Jam1 Rules & Vetoes")
     content_filter = st.radio("What are we watching?", ["Both", "Movie", "TV Show"])
     veto_genres = st.multiselect(
         "🚫 Veto Genres (Ban from queue):",
